@@ -240,6 +240,11 @@ strip-ansi@^7.0.1:
   dependencies:
     ansi-regex "^6.0.1"
 
+ts-path-params@^1.0.0:
+  version "1.0.0"
+  resolved "https://registry.yarnpkg.com/ts-path-params/-/ts-path-params-1.0.0.tgz#11d02bab5a012f2da4b5b62589dcaca11783b161"
+  integrity sha512-Sw5A7f3+nOFncdAO7+TCfldwmF7aiiwGLD0LOsPfWZYzzC9oWazGjAcRoG6UNJd0Z21+7xiWml40gy4JDF1/Mg==
+
 typescript@^5.0.0:
   version "5.9.2"
   resolved "https://registry.yarnpkg.com/typescript/-/typescript-5.9.2.tgz#d93450cddec5154a2d5cabe3b8102b83316fb2a6"
