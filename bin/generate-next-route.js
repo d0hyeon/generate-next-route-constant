@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 
 const { program } = require('commander');
-const { generateRouteConstants } = require('../dist/index.js');
+const { generateRouteConstants } = require('../dist/generate-route-constants.js');
 
 program
   .name('generate-next-route')

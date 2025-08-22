@@ -1,13 +1,10 @@
 {
-  "name": "generate-next-route-constants",
+  "name": "next-route",
   "version": "0.0.1",
-  "description": "Generate route constants for Next.js App Directory",
+  "description": "utility modules for Next.js Next.js App Directory",
   "main": "dist/index.js",
   "bin": {
     "generate-route-constants": "./bin/generate-next-route.js"
-  },
-  "exports": {
-    "./utils": "dist/utils.js"
   },
   "scripts": {
     "build": "tsc",
