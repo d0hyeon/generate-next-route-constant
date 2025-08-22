@@ -253,7 +253,6 @@ function generateRouteConstantsFile(routes: RouteNode, constantName = 'ROUTES'):
 // Routes are configured via route.json files in each page directory
 
 export const ${constantName} = ${JSON.stringify(routes, null, 2)} as const;
-
-export type RouteKeys = keyof typeof ${constantName};
+export type ${constantName} = keyof typeof ${constantName};
 `;
 }
