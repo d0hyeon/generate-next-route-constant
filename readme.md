@@ -1,4 +1,4 @@
-# next-route
+# next-routes-kits-kit
 
 A comprehensive toolkit for Next.js routing - providing route constants generation and type-safe routing utilities.
 
@@ -12,9 +12,9 @@ A comprehensive toolkit for Next.js routing - providing route constants generati
 ## Installation
 
 ```bash
-npm install next-route
+npm install next-routes-kit
 # or
-yarn add next-route
+yarn add next-routes-kit
 ```
 
 ## Quick Start
@@ -45,7 +45,7 @@ Create `route.json` files in your page directories:
 
 ```typescript
 import { ROUTES } from './lib/routes';
-import { buildRoute } from 'next-route';
+import { buildRoute } from 'next-routes-kit';
 
 // Static routes
 <Link href={ROUTES.Dashboard}>Dashboard</Link>
@@ -58,9 +58,9 @@ const userPath = buildRoute(ROUTES.User.Profile, { id: '123' });
 ## Installation
 
 ```bash
-npm install next-route
+npm install next-routes-kit
 # or
-yarn add next-route
+yarn add next-routes-kit
 ```
 
 ## CLI Usage
@@ -106,7 +106,7 @@ The package provides powerful utilities for type-safe dynamic route handling:
 
 ```typescript
 import { ROUTES } from './constants/routes';
-import { buildRoute, type PathParams } from 'next-route';
+import { buildRoute, type PathParams } from 'next-routes-kit';
 
 // Type-safe path generation for dynamic routes
 const postPath = buildRoute(ROUTES.Posts.Detail, { id: '123' });
@@ -226,7 +226,7 @@ Result:
 ### Dynamic Routes with Type Safety
 ```typescript
 import { ROUTES } from './constants/routes';
-import { buildRoute, type PathParams } from 'next-route';
+import { buildRoute, type PathParams } from 'next-routes-kit';
 
 // Get parameter types
 type UserParams = PathParams<typeof ROUTES.User.Profile>;
@@ -277,7 +277,7 @@ export const APP_ROUTES = { ... } as const;
 
 ### Utils Export
 ```typescript
-import { buildRoute, type PathParams } from 'next-route';
+import { buildRoute, type PathParams } from 'next-routes-kit';
 
 // buildRoute<T>(path: T, params: PathParams<T>): string
 // PathParams<T>: Extract parameter types from route string
@@ -295,7 +295,7 @@ npm run build
 # Local testing
 npm link
 cd /path/to/test/project
-npm link next-route-constants
+npm link next-routes-kit-constants
 yarn generate-route-constants
 ```
 
