@@ -1,0 +1,29 @@
+{
+  "name": "generate-next-route-constant",
+  "version": "0.0.4",
+  "description": "Generate route constants for Next.js App Directory",
+  "main": "dist/index.js",
+  "bin": {
+    "generate-route-constant": "./bin/generate-next-route.js"
+  },
+  "scripts": {
+    "build": "tsc",
+    "prepublishOnly": "npm run build"
+  },
+  "keywords": ["next.js", "routes", "constants", "app-directory"],
+  "author": "Your Name",
+  "license": "MIT",
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "typescript": "^5.0.0"
+  },
+  "dependencies": {
+    "commander": "^11.0.0",
+    "glob": "^10.0.0",
+    "typescript": "^5.0.0"
+  },
+  "files": [
+    "dist/index.js",
+    "bin"
+  ]
+}
