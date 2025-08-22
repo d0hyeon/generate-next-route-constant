@@ -19,17 +19,7 @@ yarn add next-routes-kit
 
 ## Quick Start
 
-### 1. Generate Route Constants
-
-```bash
-# Basic usage
-yarn generate-route-constants
-
-# With custom options
-yarn generate-route-constants --output ./src/lib --name routes.ts
-```
-
-### 2. Configure Routes
+### 1. Configure Routes
 
 Create `route.json` files in your page directories:
 
@@ -37,8 +27,18 @@ Create `route.json` files in your page directories:
 // src/app/dashboard/route.json
 {
   "name": "Dashboard",
-  "groupName": "Admin"
 }
+// src/app/users/[id]/route.json
+{
+  "groupName": "User",
+  "name": "Detail"
+}
+```
+
+### 2. Generate Route Constants
+
+```bash
+yarn generate-route-constants
 ```
 
 ### 3. Use Generated Constants
@@ -51,31 +51,24 @@ import { buildRoute } from 'next-routes-kit';
 <Link href={ROUTES.Dashboard}>Dashboard</Link>
 
 // Dynamic routes with type safety
-const userPath = buildRoute(ROUTES.User.Profile, { id: '123' });
+const userPath = buildRoute(ROUTES.User.Detail, { id: '123' });
 <Link href={userPath}>User Profile</Link>
 ```
 
-## Installation
 
-```bash
-npm install next-routes-kit
-# or
-yarn add next-routes-kit
-```
+## API
 
-## CLI Usage
-
-### 1. CLI Options (Recommended)
+### 1. generate-route-constants
 
 ```bash
 # Basic usage
 yarn generate-route-constants
 
 # With options
-yarn generate-route-constants --output ./src/constants --name routes.ts --input ./src/app
+yarn generate-route-constants --output ./src/constants --name routes.ts --constant-name AppRoute
 
 # Short options
-yarn generate-route-constants -o ./src/constants -n routes.ts -i ./src/app
+yarn generate-route-constants -o ./src/constants -n routes.ts
 ```
 
 #### CLI Options
@@ -85,7 +78,7 @@ yarn generate-route-constants -o ./src/constants -n routes.ts -i ./src/app
 - `--constant-name <name>`: Constant name for routes object (default: `ROUTES`)
 - `-c, --config <path>`: Configuration file path (optional)
 
-### 2. Configuration File (Optional)
+#### Configuration File (Optional)
 
 Create a `route-constants.config.js` file in your project root:
 
@@ -97,10 +90,61 @@ module.exports = {
   constantName: 'ROUTES'         // Constant name for routes object
 };
 ```
+#### Usage 
+⚠️ Important: route.json Required
+**Only pages with `route.json` files will be generated as route constants.**
 
-**Note**: CLI options take precedence over configuration files.
+route.json Configuration
+Create a `route.json` file in each page directory to configure routes:
+```json
+{
+  "name": "Dashboard",           // Required: Route name
+  "groupName": "Admin"          // Optional: Group name for grouping
+}
+```
 
-## Type-Safe Routing Utilities
+**🔄 Inheritance Feature**
+Child directories automatically inherit `groupName` from parent directories.
+```
+posts/route.json → { "name": "Posts", "groupName": "Posts" }
+├── [id]/route.json → { "name": "Detail" }  // Inherits "Posts"
+│   └── edit/route.json → { "name": "Edit" }  // Inherits "Posts"
+```
+
+**Inheritance Priority:**
+1. Own `groupName` (highest priority)
+2. Nearest parent's `groupName`
+3. No grouping
+
+**Example**
+```
+src/app/
+├── about/
+│   ├── page.tsx
+│   └── route.json            → { "name": "About" }
+├── posts/
+│   ├── page.tsx
+│   ├── route.json            → { "name": "List", "groupName": "Posts" }
+│   ├── [id]/
+│   │   ├── page.tsx
+│   │   ├── route.json        → { "name": "Detail" } // Inherits "Posts"
+│   │   └── edit/
+│   │       ├── page.tsx
+│   │       └── route.json    → { "name": "Edit" } // Inherits "Posts"
+
+Result:
+{
+  "About": "/about",
+  "Posts": {
+    "List": "/posts",
+    "Detail": "/posts/[id]",
+    "Edit": "/posts/[id]/edit"
+  }
+}
+```
+
+
+### 2. Type-Safe Routing Utilities
 
 The package provides powerful utilities for type-safe dynamic route handling:
 
@@ -122,183 +166,3 @@ function PostLink({ postId }: { postId: string }) {
   return <Link href={href}>View Post</Link>;
 }
 ```
-
-### 3. Using Generated Constants
-
-```typescript
-import { ROUTES } from './constants/routes';
-
-// Usage examples
-console.log(ROUTES.Home); // '/'
-console.log(ROUTES.User.Login); // '/user/login'
-```
-
-## Usage Examples
-
-```bash
-# Basic usage
-yarn generate-route-constants
-
-# Custom output path
-yarn generate-route-constants -o ./lib/constants -n app-routes.ts
-
-# Different app directory
-yarn generate-route-constants -i ./app -o ./constants
-
-# Custom constant name
-yarn generate-route-constants --constant-name APP_ROUTES
-
-# All options
-yarn generate-route-constants \
-  --input ./src/app \
-  --output ./src/lib/constants \
-  --name navigation.ts \
-  --constant-name NAV_ROUTES
-```
-
-## Features
-
-### ⚠️ Important: route.json Required
-
-**Only pages with `route.json` files will be generated as route constants.**
-
-### route.json Configuration
-
-Create a `route.json` file in each page directory to configure routes:
-
-```json
-{
-  "name": "Dashboard",           // Required: Route name
-  "groupName": "Admin"          // Optional: Group name for grouping
-}
-```
-
-### 🔄 Inheritance Feature
-
-**Child directories automatically inherit `groupName` from parent directories.**
-
-```
-posts/route.json → { "name": "Posts", "groupName": "Posts" }
-├── [id]/route.json → { "name": "Detail" }  // Inherits "Posts"
-│   └── edit/route.json → { "name": "Edit" }  // Inherits "Posts"
-```
-
-**Inheritance Priority:**
-1. Own `groupName` (highest priority)
-2. Nearest parent's `groupName`
-3. No grouping
-
-## Examples
-
-### Basic Routing
-```
-src/app/
-├── page.tsx
-├── route.json                 → { "name": "Home" } → { "Home": "/" }
-├── about/
-│   ├── page.tsx
-│   └── route.json            → { "name": "About" } → { "About": "/about" }
-```
-
-### Grouping with Inheritance
-```
-src/app/
-├── posts/
-│   ├── page.tsx
-│   ├── route.json            → { "name": "Posts", "groupName": "Posts" }
-│   ├── [id]/
-│   │   ├── page.tsx
-│   │   ├── route.json        → { "name": "Detail" } // Inherits "Posts"
-│   │   └── edit/
-│   │       ├── page.tsx
-│   │       └── route.json    → { "name": "Edit" } // Inherits "Posts"
-
-Result:
-{
-  "Posts": {
-    "Posts": "/posts",
-    "Detail": "/posts/[id]",
-    "Edit": "/posts/[id]/edit"
-  }
-}
-```
-
-### Dynamic Routes with Type Safety
-```typescript
-import { ROUTES } from './constants/routes';
-import { buildRoute, type PathParams } from 'next-routes-kit';
-
-// Get parameter types
-type UserParams = PathParams<typeof ROUTES.User.Profile>;
-// Type: { id: string }
-
-// Build route with parameters
-function UserProfile({ userId }: { userId: string }) {
-  const href = buildRoute(ROUTES.User.Profile, { id: userId });
-  return <Link href={href}>Profile</Link>;
-}
-```
-
-## Advanced Features
-
-### Monorepo Support
-The package automatically detects monorepo structures:
-- Current project's `src/app`
-- Current project's `app`  
-- Parent directories' `src/app` (up to 2 levels)
-
-### Configuration Priority
-1. **CLI options** (highest priority)
-2. CLI `--config` specified configuration file
-3. `route-constants.config.js`
-4. `route-constants.config.ts`
-5. Configuration extracted from `next.config.js`
-6. **Default values** (lowest priority)
-
-### Custom Constant Names
-```bash
-# Generate with custom constant name
-yarn generate-route-constants --constant-name APP_ROUTES
-```
-
-```typescript
-// Results in
-export const APP_ROUTES = { ... } as const;
-```
-
-## API Reference
-
-### CLI Options
-- `-o, --output <path>`: Output directory (default: `./src/constants`)
-- `-n, --name <filename>`: Output filename (default: `routes.ts`)
-- `-i, --input <path>`: App directory path (default: `./src/app`)
-- `--constant-name <n>`: Constant name for routes object (default: `ROUTES`)
-- `-c, --config <path>`: Configuration file path (optional)
-
-### Utils Export
-```typescript
-import { buildRoute, type PathParams } from 'next-routes-kit';
-
-// buildRoute<T>(path: T, params: PathParams<T>): string
-// PathParams<T>: Extract parameter types from route string
-```
-
-## Development
-
-```bash
-# Install dependencies
-npm install
-
-# Build
-npm run build
-
-# Local testing
-npm link
-cd /path/to/test/project
-npm link next-routes-kit-constants
-yarn generate-route-constants
-```
-
-## License
-
-MIT
