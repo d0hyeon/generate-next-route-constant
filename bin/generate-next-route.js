@@ -10,12 +10,14 @@ program
   .option('-n, --name <filename>', 'output filename', 'routes.ts')
   .option('-i, --input <path>', 'input app directory', './src/app')
   .option('-c, --config <path>', 'path to configuration file')
+  .option('--constant-name <name>', 'constant name for routes object', 'ROUTES')
   .action(async (options) => {
     try {
       const config = {
         outputDir: options.output,
         filename: options.name,
-        inputDir: options.input
+        inputDir: options.input,
+        constantName: options.constantName
       };
       
       await generateRouteConstants(config, options.config);
