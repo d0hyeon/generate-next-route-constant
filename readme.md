@@ -1,4 +1,4 @@
-# next-routes-kits-kit
+# next-routes-kit
 
 A comprehensive toolkit for Next.js routing - providing route constants generation and type-safe routing utilities.
 
